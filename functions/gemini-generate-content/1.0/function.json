@@ -1,0 +1,93 @@
+{
+  "description": "Generate Content with Google Gemini AI",
+  "label": "Gemini Generate Content",
+  "category": "Google Gemini",
+  "icon": {
+    "name": "AIModelIcon",
+    "color": "Orange"
+  },
+  "options": [
+    {
+      "name": "geminiModel",
+      "label": "Offset Type",
+      "meta": {
+        "type": "Select",
+        "validations": {
+          "required": true
+        },
+        "default": "gemini-2.0-flash",
+        "values": [
+          { "label": "1.5 Flash", "value": "gemini-1.5-flash" },
+          { "label": "2.0 Flash", "value": "gemini-2.0-flash" },
+          {
+            "label": "2.0 Flash Lite",
+            "value": "gemini-2.0-flash-lite-preview-02-05"
+          },
+          {
+            "label": "2.0 Pro (Exp 02-05)",
+            "value": "gemini-2.0-pro-exp-02-05"
+          }
+        ]
+      }
+    },
+    {
+      "name": "apiKey",
+      "label": "Gemini API Key",
+      "meta": {
+        "type": "Text"
+      }
+    },
+    {
+      "meta": {
+        "type": "Text"
+      },
+      "name": "systemInstructions",
+      "label": "System Instructions",
+      "info": "Provide system instructions for the content generation"
+    },
+    {
+      "meta": {
+        "type": "Text"
+      },
+      "name": "context",
+      "label": "Context",
+      "info": "Provide context as input for the content generation"
+    },
+    {
+      "meta": {
+        "type": "Map"
+      },
+      "name": "generationConfig",
+      "label": "Provide additional configuration parameters",
+      "info": ""
+    },
+    {
+      "info": "The output format of the parsed data. Can be used in later steps to select the properties of this data",
+      "meta": {
+        "type": "SchemaModel",
+        "validations": {
+          "required": false
+        }
+      },
+      "name": "schemaModel",
+      "label": "Schema Model"
+    },
+    {
+      "meta": {
+        "type": "Output",
+        "validations": {
+          "required": true
+        },
+        "output": {
+          "type": "Object",
+
+          "schemaModel": "schemaModel"
+        }
+      },
+      "info": "Choose a name for the variable that will store the result",
+      "name": "as",
+      "label": "As"
+    }
+  ],
+  "yields": "NONE"
+}
